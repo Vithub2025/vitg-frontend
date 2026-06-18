@@ -1,0 +1,13 @@
+
+.chat-box {
+  position: fixed;
+  bottom: 120px;
+  right: 20px;
+}
+
+.body {
+  z-index: 2;
+  width: 100%;
+  overflow: auto;
+  min-height: 100vh;
+}

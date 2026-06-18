@@ -1,0 +1,35 @@
+<mat-list-item (click)="onItemSelected(item)">
+  <mat-icon class="routeIcon">{{item.iconName}}</mat-icon>
+  <a class="text">{{item.displayName}}</a>
+  <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'">
+    expand_more
+  </mat-icon>
+</mat-list-item>
+<div *ngIf="expanded" class="children">
+  <app-sidenav *ngFor="let child of item.children" [item]="child"></app-sidenav>
+</div>
+
+
+<!-- 
+<mat-accordion >
+  <mat-expansion-panel   (click)="onItemSelected(item)">
+    <mat-expansion-panel-header >
+      <mat-panel-title>{{item.iconName}}
+      </mat-panel-title>
+      {{item.displayName}}
+    </mat-expansion-panel-header>
+
+  </mat-expansion-panel>
+</mat-accordion> -->
+
+<!-- 
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon>{{item.iconName}}</mat-icon>
+    </mat-panel-title>
+    <mat-panel-title>
+      {{item.displayName}}
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+</mat-expansion-panel> -->

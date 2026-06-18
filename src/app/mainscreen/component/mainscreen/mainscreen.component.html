@@ -1,0 +1,10 @@
+<div class="mainscreen-container">
+    <app-header [main]="true"></app-header>
+    <div class="body">
+        <router-outlet></router-outlet>
+    </div>
+    <div class="chat-box">
+        <app-chat [links]="linksArray"></app-chat>
+    </div>
+    <app-footer></app-footer>
+</div>

@@ -1,0 +1,98 @@
+
+:host {
+    width: 100%;
+}
+.container{
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    .images {
+        width: 90%;
+        image {
+            height: 200px;
+        }
+    }
+}
+.faqs {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 40px;
+  }
+  
+  .example-accordion {
+    display: block;
+    width: 80%;
+  }
+  
+  .example-accordion-item {
+    display: block;
+    border: solid 1px #ccc;
+  }
+  
+  .example-accordion-item + .example-accordion-item {
+    border-top: none;
+  }
+  
+  .example-accordion-item-header {
+    display: flex;
+    align-content: center;
+    justify-content: space-between;
+  }
+  
+  .example-accordion-item-description {
+    font-size: 0.85em;
+    color: #999;
+  }
+  
+  .example-accordion-item-header,
+  .example-accordion-item-body {
+    padding: 16px;
+  }
+  
+  .example-accordion-item-header:hover {
+    cursor: pointer;
+    background-color: #eee;
+  }
+  
+  .example-accordion-item:first-child {
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+  
+  .example-accordion-item:last-child {
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+  
+  @media (max-width: 480px) {
+    ng-image-slider {
+      img {
+        height: 350px;
+        width: 90%;
+      }
+    }
+
+  }
+
+  @media (min-width: 1025px) and (max-width: 1280px) {
+    ng-image-slider {
+      img {
+        height: 450px;
+        width: 90%;
+      }
+    }
+  }
+  
+  /* Media Query for Large screens */
+  @media (min-width: 1281px) {
+    ng-image-slider {
+      img {
+        height: 450px;
+        width: 90%;
+      }
+    }
+  }

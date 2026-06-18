@@ -1,0 +1,97 @@
+<div class="container">
+    <h1 class="name">Create Batch</h1>
+    <div class="card">
+        <form [formGroup]="batchDetailsForm">
+            <div class="form-group row">
+                <label for="courseId" class="col-sm-3 col-form-label">Course Name<span
+                        class="star text-danger">*</span></label>
+                <div class="col-sm-6">
+                    <p-dropdown placeholder="- Select Course -" [options]="courseList" optionLabel="name" [(ngModel)]="courseDropdown"
+                        otptionValue="id" formControlName="courseId" [style]="{width: '100%'}" (onChange)="getTrainerList($event)">
+                    </p-dropdown>
+                    <div class="text-error"
+                        *ngIf="batchDetailsForm.controls['courseId'].invalid && (batchDetailsForm.controls['courseId'].dirty || batchDetailsForm.controls['courseId'].touched)">
+                        <div *ngIf="batchDetailsForm.controls['courseId']">
+                            Course Name is Required
+                        </div>
+                    </div>
+                </div>  
+            </div>
+            <div class="form-group row">
+                <label for="trainerCourse" class="col-sm-3 col-form-label">Trainer<span
+                        class="star text-danger">*</span></label>
+                <div class="col-sm-6">
+                    <p-dropdown aria-placeholder="- Select Trainer -" [options]="trainerListById" optionLabel="trainerName"
+                        formControlName="trainerCourse" [style]="{width: '100%'}">
+                    </p-dropdown>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="name" class="col-sm-3 col-form-label">Batch Name</label>
+                <div class="col-sm-6">
+                    <input type="text" formControlName="name" class="form-control batch-input" [(ngModel)]="batch.name">
+                </div>
+            </div>
+            <div class="fee-duration">
+                <input type="text" formControlName="fee" class="form-control batch-input" placeholder="fee">
+                <input type="text" formControlName="duration" class="form-control batch-input" placeholder="duration">
+            </div>
+            <div class="date-times-container">
+                <div class="dates">
+                    <mat-form-field appearance="outline" class="field">
+                        <input matInput [matDatepicker]="picker1" placeholder="Start Date" formControlName="startDate"
+                            [(ngModel)]="batch.startDate">
+                        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="field">
+                        <input matInput [matDatepicker]="picker2" placeholder="End Date" formControlName="endDate"
+                            [(ngModel)]="batch.endDate">
+                        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                        <mat-datepicker #picker2></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="times">
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>start time</mat-label>
+                        <input type="time" matInput formControlName="startTime" [(ngModel)]="batch.startTime" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>end time</mat-label>
+                        <input type="time" matInput formControlName="endTime" [(ngModel)]="batch.endTime" />
+                    </mat-form-field>
+                </div>
+            </div>
+            
+            <div class="form-group row">
+                <div class="col-sm-6">
+                    <div class="text-error"
+                        *ngIf="batchDetailsForm.controls['courseId'].invalid && (batchDetailsForm.controls['courseId'].dirty || batchDetailsForm.controls['courseId'].touched)">
+                        <div *ngIf="batchDetailsForm.controls['courseId']">
+                            Course Name is Required
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="form-group row">
+                <label for="organizers" class="col-sm-3 col-form-label">Organizers<span class="star text-danger">*</span></label>
+                <div class="col-sm-6">
+                    <p-dropdown placeholder="- Select  -" [options]="organizersList" optionLabel="organizers"
+                        formControlName="organizers" [style]="{width: '100%'}">
+                    </p-dropdown>
+                    <div class="text-error"
+                        *ngIf="batchDetailsForm.controls['organizers'].invalid && (batchDetailsForm.controls['organizers'].dirty || batchDetailsForm.controls['organizers'].touched)">
+                        <div *ngIf="batchDetailsForm.controls['organizers']">
+                            Organizers Name is Required
+                        </div>
+                    </div>
+                </div>
+            </div><br> -->
+            <div class="form-group row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12 pr-0">
+                    <button class="btn save" type="button" (click)="createBatch()">Save</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
